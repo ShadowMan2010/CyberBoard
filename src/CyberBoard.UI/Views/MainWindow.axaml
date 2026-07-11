@@ -1,0 +1,57 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:CyberBoard.UI.ViewModels"
+        xmlns:views="using:CyberBoard.UI.Views"
+        mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="720"
+        x:Class="CyberBoard.UI.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="CYBERBOARD"
+        Width="1280" Height="720"
+        MinWidth="800" MinHeight="500"
+        WindowStartupLocation="CenterScreen"
+        Background="#0A0A0F"
+        WindowState="Normal"
+        KeyDown="OnKeyDown">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <views:TitleBarView Grid.Row="0"
+                            x:Name="TitleBar"
+                            Height="40"
+                            IsHitTestVisible="True" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto">
+            <Panel Grid.Column="0" IsVisible="{Binding IsLeftSidebarVisible}">
+                <views:ToolPaletteView x:Name="ToolPalette"
+                                        Width="64" />
+            </Panel>
+
+            <Border Grid.Column="1"
+                    Background="#0A0A0F"
+                    BorderBrush="#3300FFFF"
+                    BorderThickness="1,0"
+                    ClipToBounds="True">
+                <Grid>
+                    <views:CanvasView x:Name="WhiteboardCanvas" />
+                    <views:UpdateNotificationView
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Margin="0,8,8,0"
+                        MaxWidth="320" />
+                </Grid>
+            </Border>
+
+            <Panel Grid.Column="2" IsVisible="{Binding IsRightSidebarVisible}">
+                <views:PagePanelView x:Name="PagePanel"
+                                     Width="200" />
+            </Panel>
+        </Grid>
+
+        <views:StatusBarView Grid.Row="2" />
+    </Grid>
+</Window>

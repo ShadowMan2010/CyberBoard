@@ -1,0 +1,57 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:CyberBoard.UI.ViewModels"
+        x:Class="CyberBoard.UI.Views.SplashWindow"
+        x:DataType="vm:SplashWindowViewModel"
+        Title=""
+        Width="500" Height="300"
+        WindowStartupLocation="CenterScreen"
+        CanResize="False"
+        ShowInTaskbar="False"
+        SystemDecorations="None"
+        Background="#0A0A0F">
+
+    <Panel>
+        <Panel.Background>
+            <RadialGradientBrush Center="50% 40%" Radius="80%">
+                <GradientStop Offset="0%" Color="#33222244" />
+                <GradientStop Offset="100%" Color="Transparent" />
+            </RadialGradientBrush>
+        </Panel.Background>
+
+        <StackPanel VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    Spacing="0">
+
+            <TextBlock Text="CYBERBOARD"
+                       FontSize="36" FontWeight="Bold"
+                       Foreground="#00FFFF"
+                       HorizontalAlignment="Center"
+                       FontFamily="Orbitron, Inter, sans-serif" />
+
+            <TextBlock Text="AI-Powered Digital Whiteboard"
+                       FontSize="12" Foreground="#555577"
+                       HorizontalAlignment="Center"
+                       Margin="0,8,0,0" />
+
+            <TextBlock Text="{Binding LoadingMessage}"
+                       Margin="0,20,0,0" FontSize="11"
+                       Foreground="#39FF14"
+                       HorizontalAlignment="Center"
+                       FontFamily="Share Tech Mono, Courier New, monospace" />
+
+            <Border Height="4" Background="#1A1A2E"
+                    CornerRadius="2" Margin="60,16,60,0"
+                    ClipToBounds="True">
+                <Border x:Name="LoadingBar" Width="30%"
+                        Background="#00FFFF" CornerRadius="2"
+                        HorizontalAlignment="Left" />
+            </Border>
+
+            <TextBlock Text="{Binding VersionText}"
+                       Margin="0,16,0,0" FontSize="10"
+                       Foreground="#333355"
+                       HorizontalAlignment="Center" />
+        </StackPanel>
+    </Panel>
+</Window>

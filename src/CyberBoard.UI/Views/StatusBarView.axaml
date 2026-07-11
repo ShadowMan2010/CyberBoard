@@ -1,0 +1,75 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:CyberBoard.UI.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="28"
+             x:Class="CyberBoard.UI.Views.StatusBarView"
+             x:DataType="vm:StatusBarViewModel">
+
+    <Border Classes="statusBar"
+            Background="#12121A"
+            BorderBrush="#3300FFFF"
+            BorderThickness="0,1,0,0"
+            Padding="12,4">
+
+        <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto">
+            <!-- Project name -->
+            <TextBlock Grid.Column="0"
+                       Text="{Binding ProjectName}"
+                       FontFamily="Share Tech Mono, Courier New, monospace"
+                       FontSize="11"
+                       Foreground="#555577"
+                       VerticalAlignment="Center" />
+
+            <!-- Page info -->
+            <TextBlock Grid.Column="1"
+                       Text="{Binding CurrentPageInfo}"
+                       FontFamily="Share Tech Mono, Courier New, monospace"
+                       FontSize="11"
+                       Foreground="#8888AA"
+                       VerticalAlignment="Center"
+                       Margin="16,0" />
+
+            <!-- Current tool -->
+            <TextBlock Grid.Column="2"
+                       Text="{Binding CurrentToolName}"
+                       FontFamily="Share Tech Mono, Courier New, monospace"
+                       FontSize="11"
+                       Foreground="#BF00FF"
+                       VerticalAlignment="Center"
+                       Margin="16,0" />
+
+            <!-- Cursor coordinates -->
+            <TextBlock Grid.Column="3"
+                       FontFamily="Share Tech Mono, Courier New, monospace"
+                       FontSize="11"
+                       Foreground="#8888AA"
+                       VerticalAlignment="Center"
+                       Margin="16,0"
+                       Text="0, 0" />
+
+            <!-- Zoom level -->
+            <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="4"
+                        VerticalAlignment="Center">
+                <Button Classes="toolbar"
+                        Content="−"
+                        FontSize="10"
+                        Width="20" Height="20"
+                        Foreground="#8888AA"
+                        ToolTip.Tip="Zoom Out" />
+                <TextBlock FontFamily="Share Tech Mono, Courier New, monospace"
+                           FontSize="11"
+                           Foreground="#00FFFF"
+                           VerticalAlignment="Center"
+                           Text="100%" />
+                <Button Classes="toolbar"
+                        Content="+"
+                        FontSize="10"
+                        Width="20" Height="20"
+                        Foreground="#8888AA"
+                        ToolTip.Tip="Zoom In" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

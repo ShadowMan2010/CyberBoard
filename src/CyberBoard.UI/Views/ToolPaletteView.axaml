@@ -1,0 +1,146 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:CyberBoard.UI.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="64" d:DesignHeight="600"
+             x:Class="CyberBoard.UI.Views.ToolPaletteView"
+             x:DataType="vm:ToolPaletteViewModel">
+
+    <Border Classes="sidebar"
+            Background="#12121A"
+            BorderBrush="#3300FFFF"
+            BorderThickness="0,0,1,0">
+
+        <DockPanel>
+            <!-- Category tabs at top (icon only) -->
+            <StackPanel DockPanel.Dock="Top" Spacing="2" Margin="4,8,4,4">
+                <Border Classes="toolButton" ToolTip.Tip="Drawing" Tag="Drawing"
+                        PointerPressed="OnCategoryClick">
+                    <TextBlock Text="✎" FontSize="18" HorizontalAlignment="Center"
+                               Foreground="#00FFFF" />
+                </Border>
+                <Border Classes="toolButton" ToolTip.Tip="Eraser" Tag="Eraser"
+                        PointerPressed="OnCategoryClick">
+                    <TextBlock Text="◻" FontSize="18" HorizontalAlignment="Center"
+                               Foreground="#8888AA" />
+                </Border>
+                <Border Classes="toolButton" ToolTip.Tip="Shapes" Tag="Shape"
+                        PointerPressed="OnCategoryClick">
+                    <TextBlock Text="◇" FontSize="18" HorizontalAlignment="Center"
+                               Foreground="#8888AA" />
+                </Border>
+                <Border Classes="toolButton" ToolTip.Tip="Subject Tools" Tag="Subject"
+                        PointerPressed="OnCategoryClick">
+                    <TextBlock Text="∑" FontSize="18" HorizontalAlignment="Center"
+                               Foreground="#8888AA" />
+                </Border>
+                <Border Classes="toolButton" ToolTip.Tip="Utilities" Tag="Utility"
+                        PointerPressed="OnCategoryClick">
+                    <TextBlock Text="⚙" FontSize="18" HorizontalAlignment="Center"
+                               Foreground="#8888AA" />
+                </Border>
+            </StackPanel>
+
+            <!-- Separator -->
+            <Border DockPanel.Dock="Top"
+                    Height="1" Background="#3300FFFF" Margin="8,4" />
+
+            <!-- Brush settings at bottom -->
+            <StackPanel DockPanel.Dock="Bottom" Spacing="6" Margin="6,4,6,8">
+                <!-- Brush color preview -->
+                <Border Width="28" Height="28"
+                        CornerRadius="14"
+                        BorderBrush="#5500FFFF"
+                        BorderThickness="2"
+                        HorizontalAlignment="Center"
+                        Background="#00FFFF" />
+
+                <!-- Thickness indicator -->
+                <Border Width="28" Height="4"
+                        CornerRadius="2"
+                        Background="#00FFFF"
+                        HorizontalAlignment="Center" />
+
+                <!-- Recent colors -->
+                <ItemsControl HorizontalAlignment="Center">
+                    <ItemsControl.Items>
+                        <Border Width="14" Height="14" CornerRadius="7"
+                                Background="#00FFFF" Margin="1" />
+                        <Border Width="14" Height="14" CornerRadius="7"
+                                Background="#BF00FF" Margin="1" />
+                        <Border Width="14" Height="14" CornerRadius="7"
+                                Background="#39FF14" Margin="1" />
+                        <Border Width="14" Height="14" CornerRadius="7"
+                                Background="#FF6EC7" Margin="1" />
+                    </ItemsControl.Items>
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </StackPanel>
+
+            <!-- Tool list (scrollable) -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
+                <StackPanel x:Name="ToolList" Spacing="2" Margin="4,4,4,0">
+                    <!-- Drawing tools (default) -->
+                    <StackPanel x:Name="DrawingToolsPanel" Spacing="2">
+                        <Border Classes="toolButton selected" Tag="Pen"
+                                ToolTip.Tip="Pen" PointerPressed="OnToolClick">
+                            <TextBlock Text="✎" FontSize="16" HorizontalAlignment="Center"
+                                       Foreground="#00FFFF" />
+                        </Border>
+                        <Border Classes="toolButton" Tag="Pencil"
+                                ToolTip.Tip="Pencil" PointerPressed="OnToolClick">
+                            <TextBlock Text="✏" FontSize="16" HorizontalAlignment="Center"
+                                       Foreground="#E0E0FF" />
+                        </Border>
+                        <Border Classes="toolButton" Tag="Brush"
+                                ToolTip.Tip="Brush" PointerPressed="OnToolClick">
+                            <TextBlock Text="🖌" FontSize="16" HorizontalAlignment="Center"
+                                       Foreground="#E0E0FF" />
+                        </Border>
+                        <Border Classes="toolButton" Tag="Marker"
+                                ToolTip.Tip="Marker" PointerPressed="OnToolClick">
+                            <TextBlock Text="━" FontSize="18" HorizontalAlignment="Center"
+                                       Foreground="#E0E0FF" />
+                        </Border>
+                        <Border Classes="toolButton" Tag="Highlighter"
+                                ToolTip.Tip="Highlighter" PointerPressed="OnToolClick">
+                            <TextBlock Text="▬" FontSize="18" HorizontalAlignment="Center"
+                                       Foreground="#FFFF00" Opacity="0.6" />
+                        </Border>
+                        <Border Classes="toolButton" Tag="NeonPen"
+                                ToolTip.Tip="Neon Pen" PointerPressed="OnToolClick">
+                            <TextBlock Text="⚡" FontSize="16" HorizontalAlignment="Center"
+                                       Foreground="#BF00FF" />
+                        </Border>
+                        <Border Classes="toolButton" Tag="GlowBrush"
+                                ToolTip.Tip="Glow Brush" PointerPressed="OnToolClick">
+                            <TextBlock Text="✦" FontSize="16" HorizontalAlignment="Center"
+                                       Foreground="#39FF14" />
+                        </Border>
+                        <Border Classes="toolButton" Tag="Watercolor"
+                                ToolTip.Tip="Watercolor" PointerPressed="OnToolClick">
+                            <TextBlock Text="💧" FontSize="16" HorizontalAlignment="Center"
+                                       Foreground="#0088FF" />
+                        </Border>
+                        <Border Classes="toolButton" Tag="Chalk"
+                                ToolTip.Tip="Chalk" PointerPressed="OnToolClick">
+                            <TextBlock Text="粉末" FontSize="12" HorizontalAlignment="Center"
+                                       Foreground="#E0E0FF" />
+                        </Border>
+                        <Border Classes="toolButton" Tag="LaserPointer"
+                                ToolTip.Tip="Laser Pointer" PointerPressed="OnToolClick">
+                            <TextBlock Text="◉" FontSize="16" HorizontalAlignment="Center"
+                                       Foreground="#FF4444" />
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+    </Border>
+</UserControl>

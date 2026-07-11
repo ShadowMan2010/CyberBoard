@@ -1,0 +1,57 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
+             x:Class="CyberBoard.UI.Views.CanvasView">
+
+    <Border Background="#0A0A0F"
+            ClipToBounds="True"
+            x:Name="CanvasHost">
+
+        <!-- Canvas grid background -->
+        <Panel>
+            <Canvas x:Name="WhiteboardCanvas"
+                    Background="Transparent"
+                    ClipToBounds="True">
+                <Canvas.Styles>
+                    <Style Selector="Canvas">
+                        <Setter Property="Background">
+                            <Setter.Value>
+                                <DrawingBrush TileMode="Tile" Width="20" Height="20"
+                                              Opacity="0.04">
+                                    <DrawingBrush.Drawing>
+                                        <GeometryDrawing Brush="#00FFFF">
+                                            <GeometryDrawing.Geometry>
+                                                <MultiGeometry>
+                                                    <LineGeometry StartPoint="0,0" EndPoint="20,0" />
+                                                    <LineGeometry StartPoint="0,0" EndPoint="0,20" />
+                                                </MultiGeometry>
+                                            </GeometryDrawing.Geometry>
+                                        </GeometryDrawing>
+                                    </DrawingBrush.Drawing>
+                                </DrawingBrush>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Canvas.Styles>
+            </Canvas>
+
+            <!-- Center crosshair hint when canvas is empty -->
+            <StackPanel VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        Spacing="8"
+                        Opacity="0.15">
+                <TextBlock Text="⬡"
+                           FontSize="48"
+                           Foreground="#00FFFF"
+                           HorizontalAlignment="Center" />
+                <TextBlock Text="Start drawing or add content"
+                           FontFamily="Share Tech Mono, Courier New, monospace"
+                           FontSize="12"
+                           Foreground="#555577"
+                           HorizontalAlignment="Center" />
+            </StackPanel>
+        </Panel>
+    </Border>
+</UserControl>

@@ -1,0 +1,122 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:CyberBoard.UI.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="200" d:DesignHeight="600"
+             x:Class="CyberBoard.UI.Views.PagePanelView"
+             x:DataType="vm:PagePanelViewModel">
+
+    <Border Classes="sidebar right"
+            Background="#12121A"
+            BorderBrush="#3300FFFF"
+            BorderThickness="1,0,0,0">
+
+        <DockPanel>
+            <!-- Header -->
+            <Border DockPanel.Dock="Top"
+                    Padding="12,8"
+                    BorderBrush="#3300FFFF"
+                    BorderThickness="0,0,0,1">
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Grid.Column="0"
+                               Text="PAGES"
+                               FontFamily="Orbitron, Inter, sans-serif"
+                               FontSize="11"
+                               FontWeight="Bold"
+                               Foreground="#00FFFF"
+                               VerticalAlignment="Center"
+                               Opacity="0.8" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2">
+                        <Button Classes="toolbar"
+                                Content="+"
+                                FontSize="14"
+                                Foreground="#39FF14"
+                                ToolTip.Tip="Add Page"
+                                Command="{Binding AddPageCommand}"
+                                VerticalAlignment="Center"
+                                Width="28" Height="28" />
+                        <Button Classes="toolbar"
+                                Content="✕"
+                                FontSize="12"
+                                Foreground="#FF4444"
+                                ToolTip.Tip="Delete Page"
+                                Command="{Binding DeletePageCommand}"
+                                VerticalAlignment="Center"
+                                Width="28" Height="28" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Page list -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled"
+                          Margin="0,4">
+                <ItemsControl ItemsSource="{Binding Pages}"
+                              Margin="8,0">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Classes="glass"
+                                    Margin="0,0,0,6"
+                                    Padding="8"
+                                    CornerRadius="8"
+                                    BorderBrush="#3300FFFF"
+                                    Cursor="Hand">
+                                <StackPanel Spacing="4">
+                                    <!-- Thumbnail placeholder -->
+                                    <Border Background="#1A1A2E"
+                                            CornerRadius="4"
+                                            Height="100"
+                                            BorderBrush="#2200FFFF"
+                                            BorderThickness="1">
+                                        <TextBlock Text="📄"
+                                                   FontSize="32"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"
+                                                   Opacity="0.3" />
+                                    </Border>
+                                    <!-- Page name -->
+                                    <TextBlock Text="{Binding Name}"
+                                               FontSize="11"
+                                               Foreground="#E0E0FF"
+                                               HorizontalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <!-- Bottom navigation -->
+            <Border DockPanel.Dock="Bottom"
+                    Padding="8,6"
+                    BorderBrush="#3300FFFF"
+                    BorderThickness="0,1,0,0">
+                <Grid ColumnDefinitions="*,Auto,*">
+                    <Button Grid.Column="0"
+                            Classes="toolbar"
+                            Content="◀"
+                            FontSize="12"
+                            Foreground="#8888AA"
+                            Command="{Binding NavigateToPageCommand}"
+                            HorizontalAlignment="Left"
+                            ToolTip.Tip="Previous Page" />
+                    <TextBlock Grid.Column="1"
+                               Text="1 / 1"
+                               FontFamily="Share Tech Mono, Courier New, monospace"
+                               FontSize="10"
+                               Foreground="#555577"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center" />
+                    <Button Grid.Column="2"
+                            Classes="toolbar"
+                            Content="▶"
+                            FontSize="12"
+                            Foreground="#8888AA"
+                            HorizontalAlignment="Right"
+                            ToolTip.Tip="Next Page" />
+                </Grid>
+            </Border>
+        </DockPanel>
+    </Border>
+</UserControl>

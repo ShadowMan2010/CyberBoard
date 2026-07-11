@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <Company>ShadowMan2010</Company>
+    <Product>CyberBoard</Product>
+    <Copyright>Copyright (c) 2026 ShadowMan2010</Copyright>
+    <RepositoryUrl>https://github.com/ShadowMan2010/CyberBoard</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+</Project>

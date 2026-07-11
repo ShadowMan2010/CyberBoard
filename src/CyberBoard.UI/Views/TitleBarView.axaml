@@ -1,0 +1,92 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="40"
+             x:Class="CyberBoard.UI.Views.TitleBarView">
+
+    <Border Classes="titleBar"
+            Background="#0A0A0F"
+            BorderBrush="#3300FFFF"
+            BorderThickness="0,0,0,1"
+            Padding="12,0"
+            IsHitTestVisible="True">
+
+        <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto">
+            <!-- App branding -->
+            <StackPanel Grid.Column="0" Orientation="Horizontal"
+                        VerticalAlignment="Center" Spacing="8">
+                <TextBlock Text="⬡"
+                           FontSize="16"
+                           Foreground="#00FFFF"
+                           VerticalAlignment="Center" />
+                <TextBlock Text="CYBERBOARD"
+                           FontFamily="Orbitron, Inter, sans-serif"
+                           FontSize="13"
+                           FontWeight="Bold"
+                           Foreground="#00FFFF"
+                           VerticalAlignment="Center"
+                           Opacity="0.9" />
+            </StackPanel>
+
+            <!-- Spacer -->
+            <Panel Grid.Column="1" />
+
+            <!-- Update notification indicator -->
+            <Border Grid.Column="2"
+                    CornerRadius="10"
+                    Background="#33FF6EC7"
+                    Padding="8,2"
+                    VerticalAlignment="Center"
+                    Margin="0,0,8,0"
+                    IsVisible="False">
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                    <TextBlock Text="⬆"
+                               FontSize="10"
+                               Foreground="#FF6EC7"
+                               VerticalAlignment="Center" />
+                    <TextBlock Text="UPDATE"
+                               FontFamily="Share Tech Mono, Courier New, monospace"
+                               FontSize="10"
+                               Foreground="#FF6EC7"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+            </Border>
+
+            <!-- Settings gear -->
+            <Button Grid.Column="3"
+                    Classes="toolbar"
+                    Content="⚙"
+                    FontSize="16"
+                    Foreground="#8888AA"
+                    ToolTip.Tip="Settings"
+                    Margin="0,0,4,0"
+                    VerticalAlignment="Center" />
+
+            <!-- Window controls -->
+            <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="2">
+                <Button Classes="toolbar"
+                        Content="─"
+                        FontSize="12"
+                        Width="36" Height="28"
+                        Foreground="#8888AA"
+                        Click="OnMinimizeClick"
+                        VerticalAlignment="Center" />
+                <Button Classes="toolbar"
+                        Content="□"
+                        FontSize="12"
+                        Width="36" Height="28"
+                        Foreground="#8888AA"
+                        Click="OnMaximizeClick"
+                        VerticalAlignment="Center" />
+                <Button Classes="toolbar"
+                        Content="✕"
+                        FontSize="12"
+                        Width="36" Height="28"
+                        Foreground="#8888AA"
+                        Click="OnCloseClick"
+                        VerticalAlignment="Center" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

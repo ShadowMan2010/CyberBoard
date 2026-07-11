@@ -1,0 +1,63 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+*.sln.docstates
+*.userosscache
+*.sln.ide/
+
+## NuGet
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nupkg
+**/packages/repositories.config
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]uild/[Ll]og/
+[Bb]uild/[Oo]utput/
+
+## Publish output
+publish/
+
+## Rider / VS
+.vs/
+.idea/
+*.swp
+*~
+.vscode/
+
+## OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+## Rider
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/usage.local.xml
+.idea/shelves/
+
+## Visual Studio
+*.dbmdl
+*.jfm
+*.pfx
+*.publishsettings
+
+## dotnet tool
+.dotnet/
+
+## Logs
+*.log
