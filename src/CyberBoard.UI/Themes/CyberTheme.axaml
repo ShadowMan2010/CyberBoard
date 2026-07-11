@@ -1,8 +1,5 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Styles.Resources>
-        <ResourceInclude Source="/Themes/CyberColors.axaml"/>
-    </Styles.Resources>
 
     <Style Selector="Window">
         <Setter Property="Background" Value="{StaticResource DarkBgBrush}" />
@@ -135,15 +132,15 @@
         <Setter Property="Width" Value="8" />
         <Setter Property="Background" Value="Transparent" />
     </Style>
-    <Style Selector="ScrollBar /template/ BORDER#PART_Background">
+    <Style Selector="ScrollBar /template/ Border#PART_Background">
         <Setter Property="Background" Value="Transparent" />
     </Style>
-    <Style Selector="ScrollBar /template/ BORDER#PART_Thumb">
+    <Style Selector="ScrollBar /template/ Border#PART_Thumb">
         <Setter Property="Background" Value="{StaticResource SurfaceLightBrush}" />
         <Setter Property="CornerRadius" Value="4" />
         <Setter Property="MinHeight" Value="24" />
     </Style>
-    <Style Selector="ScrollBar:pointer /template/ BORDER#PART_Thumb">
+    <Style Selector="ScrollBar:pointer /template/ Border#PART_Thumb">
         <Setter Property="Background" Value="{StaticResource NeonCyanBrush}" />
     </Style>
 
@@ -195,11 +192,11 @@
         <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
     </Style>
 
-    <Style Selector="CheckBox /template/ BORDER#border">
+    <Style Selector="CheckBox /template/ Border#border">
         <Setter Property="BorderBrush" Value="{StaticResource GlowBorderBrush}" />
         <Setter Property="Background" Value="{StaticResource SurfaceBgBrush}" />
     </Style>
-    <Style Selector="CheckBox:checked /template/ BORDER#border">
+    <Style Selector="CheckBox:checked /template/ Border#border">
         <Setter Property="Background" Value="{StaticResource NeonCyanBrush}" />
         <Setter Property="BorderBrush" Value="{StaticResource NeonCyanBrush}" />
     </Style>
@@ -220,12 +217,6 @@
         <Setter Property="BorderBrush" Value="{StaticResource NeonCyanBrush}" />
     </Style>
 
-    <Style Selector="Popup">
-        <Setter Property="Background" Value="{StaticResource PanelBgBrush}" />
-        <Setter Property="BorderBrush" Value="{StaticResource GlowBorderBrush}" />
-        <Setter Property="BorderThickness" Value="1" />
-    </Style>
-
     <Style Selector="ProgressBar">
         <Setter Property="Background" Value="{StaticResource SurfaceLightBrush}" />
         <Setter Property="Foreground" Value="{StaticResource NeonCyanBrush}" />
@@ -233,13 +224,12 @@
         <Setter Property="MinHeight" Value="4" />
     </Style>
 
-    <Style Selector="ToolFlyout">
+    <Style Selector="FlyoutPresenter">
         <Setter Property="Background" Value="{StaticResource PanelBgBrush}" />
         <Setter Property="BorderBrush" Value="{StaticResource GlowBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="8" />
         <Setter Property="Padding" Value="8" />
-        <Setter Property="BoxShadow" Value="0 8 32 0 #44000000" />
     </Style>
 
     <Style Selector="Border.statusBar">
@@ -292,9 +282,6 @@
     <Style Selector="TabItem:selected">
         <Setter Property="Foreground" Value="{StaticResource NeonCyanBrush}" />
     </Style>
-    <Style Selector="TabItem:selected /template/ BORDER#PART_BorderUnderline">
-        <Setter Property="Background" Value="{StaticResource NeonCyanBrush}" />
-    </Style>
 
     <Style Selector="Expander">
         <Setter Property="Background" Value="Transparent" />
@@ -305,14 +292,7 @@
         <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
     </Style>
 
-    <Style Selector="ContextFlyout">
-        <Setter Property="Background" Value="{StaticResource PanelBgBrush}" />
-        <Setter Property="BorderBrush" Value="{StaticResource GlowBorderBrush}" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="8" />
-    </Style>
-
-    <Style Selector="Tooltip">
+    <Style Selector="ToolTip">
         <Setter Property="Background" Value="{StaticResource SurfaceBgBrush}" />
         <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
         <Setter Property="BorderBrush" Value="{StaticResource GlowBorderBrush}" />

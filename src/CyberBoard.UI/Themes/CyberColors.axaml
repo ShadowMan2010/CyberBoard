@@ -1,40 +1,42 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Color x:Key="NeonCyanColor">#00FFFF</Color>
-    <Color x:Key="NeonPurpleColor">#BF00FF</Color>
-    <Color x:Key="NeonGreenColor">#39FF14</Color>
-    <Color x:Key="NeonPinkColor">#FF6EC7</Color>
-    <Color x:Key="NeonYellowColor">#FFFF00</Color>
-    <Color x:Key="DarkBgColor">#0A0A0F</Color>
-    <Color x:Key="PanelBgColor">#12121A</Color>
-    <Color x:Key="SurfaceBgColor">#1A1A2E</Color>
-    <Color x:Key="SurfaceLightColor">#252540</Color>
-    <Color x:Key="GlowBorderColor">#3300FFFF</Color>
-    <Color x:Key="TextPrimaryColor">#E0E0FF</Color>
-    <Color x:Key="TextSecondaryColor">#8888AA</Color>
-    <Color x:Key="TextDimColor">#555577</Color>
-    <Color x:Key="ErrorColor">#FF4444</Color>
-    <Color x:Key="SuccessColor">#39FF14</Color>
-    <Color x:Key="WarningColor">#FFAA00</Color>
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Styles.Resources>
+        <Color x:Key="NeonCyanColor">#00FFFF</Color>
+        <Color x:Key="NeonPurpleColor">#BF00FF</Color>
+        <Color x:Key="NeonGreenColor">#39FF14</Color>
+        <Color x:Key="NeonPinkColor">#FF6EC7</Color>
+        <Color x:Key="NeonYellowColor">#FFFF00</Color>
+        <Color x:Key="DarkBgColor">#0A0A0F</Color>
+        <Color x:Key="PanelBgColor">#12121A</Color>
+        <Color x:Key="SurfaceBgColor">#1A1A2E</Color>
+        <Color x:Key="SurfaceLightColor">#252540</Color>
+        <Color x:Key="GlowBorderColor">#3300FFFF</Color>
+        <Color x:Key="TextPrimaryColor">#E0E0FF</Color>
+        <Color x:Key="TextSecondaryColor">#8888AA</Color>
+        <Color x:Key="TextDimColor">#555577</Color>
+        <Color x:Key="ErrorColor">#FF4444</Color>
+        <Color x:Key="SuccessColor">#39FF14</Color>
+        <Color x:Key="WarningColor">#FFAA00</Color>
 
-    <SolidColorBrush x:Key="NeonCyanBrush" Color="{StaticResource NeonCyanColor}" />
-    <SolidColorBrush x:Key="NeonPurpleBrush" Color="{StaticResource NeonPurpleColor}" />
-    <SolidColorBrush x:Key="NeonGreenBrush" Color="{StaticResource NeonGreenColor}" />
-    <SolidColorBrush x:Key="NeonPinkBrush" Color="{StaticResource NeonPinkColor}" />
-    <SolidColorBrush x:Key="NeonYellowBrush" Color="{StaticResource NeonYellowColor}" />
-    <SolidColorBrush x:Key="DarkBgBrush" Color="{StaticResource DarkBgColor}" />
-    <SolidColorBrush x:Key="PanelBgBrush" Color="{StaticResource PanelBgColor}" />
-    <SolidColorBrush x:Key="SurfaceBgBrush" Color="{StaticResource SurfaceBgColor}" />
-    <SolidColorBrush x:Key="SurfaceLightBrush" Color="{StaticResource SurfaceLightColor}" />
-    <SolidColorBrush x:Key="GlowBorderBrush" Color="{StaticResource GlowBorderColor}" />
-    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}" />
-    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}" />
-    <SolidColorBrush x:Key="TextDimBrush" Color="{StaticResource TextDimColor}" />
-    <SolidColorBrush x:Key="ErrorBrush" Color="{StaticResource ErrorColor}" />
-    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}" />
-    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}" />
+        <SolidColorBrush x:Key="NeonCyanBrush" Color="#00FFFF" />
+        <SolidColorBrush x:Key="NeonPurpleBrush" Color="#BF00FF" />
+        <SolidColorBrush x:Key="NeonGreenBrush" Color="#39FF14" />
+        <SolidColorBrush x:Key="NeonPinkBrush" Color="#FF6EC7" />
+        <SolidColorBrush x:Key="NeonYellowBrush" Color="#FFFF00" />
+        <SolidColorBrush x:Key="DarkBgBrush" Color="#0A0A0F" />
+        <SolidColorBrush x:Key="PanelBgBrush" Color="#12121A" />
+        <SolidColorBrush x:Key="SurfaceBgBrush" Color="#1A1A2E" />
+        <SolidColorBrush x:Key="SurfaceLightBrush" Color="#252540" />
+        <SolidColorBrush x:Key="GlowBorderBrush" Color="#3300FFFF" />
+        <SolidColorBrush x:Key="TextPrimaryBrush" Color="#E0E0FF" />
+        <SolidColorBrush x:Key="TextSecondaryBrush" Color="#8888AA" />
+        <SolidColorBrush x:Key="TextDimBrush" Color="#555577" />
+        <SolidColorBrush x:Key="ErrorBrush" Color="#FF4444" />
+        <SolidColorBrush x:Key="SuccessBrush" Color="#39FF14" />
+        <SolidColorBrush x:Key="WarningBrush" Color="#FFAA00" />
 
-    <FontFamily x:Key="CyberTitleFont">Orbitron, Inter, sans-serif</FontFamily>
-    <FontFamily x:Key="CyberMonoFont">Share Tech Mono, Courier New, monospace</FontFamily>
-    <FontFamily x:Key="CyberBodyFont">Inter, Segoe UI, sans-serif</FontFamily>
-</ResourceDictionary>
+        <FontFamily x:Key="CyberTitleFont">Orbitron, Inter, sans-serif</FontFamily>
+        <FontFamily x:Key="CyberMonoFont">Share Tech Mono, Courier New, monospace</FontFamily>
+        <FontFamily x:Key="CyberBodyFont">Inter, Segoe UI, sans-serif</FontFamily>
+    </Styles.Resources>
+</Styles>

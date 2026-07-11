@@ -4,6 +4,7 @@
              RequestedThemeVariant="Dark">
     <Application.Styles>
         <FluentTheme />
+        <StyleInclude Source="/Themes/CyberColors.axaml"/>
         <StyleInclude Source="/Themes/CyberTheme.axaml"/>
     </Application.Styles>
 </Application>

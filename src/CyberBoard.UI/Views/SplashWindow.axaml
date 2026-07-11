@@ -8,17 +8,10 @@
         WindowStartupLocation="CenterScreen"
         CanResize="False"
         ShowInTaskbar="False"
-        SystemDecorations="None"
+        WindowDecorations="None"
         Background="#0A0A0F">
 
     <Panel>
-        <Panel.Background>
-            <RadialGradientBrush Center="50% 40%" Radius="80%">
-                <GradientStop Offset="0%" Color="#33222244" />
-                <GradientStop Offset="100%" Color="Transparent" />
-            </RadialGradientBrush>
-        </Panel.Background>
-
         <StackPanel VerticalAlignment="Center"
                     HorizontalAlignment="Center"
                     Spacing="0">
@@ -43,7 +36,7 @@
             <Border Height="4" Background="#1A1A2E"
                     CornerRadius="2" Margin="60,16,60,0"
                     ClipToBounds="True">
-                <Border x:Name="LoadingBar" Width="30%"
+                <Border x:Name="LoadingBar" Width="30"
                         Background="#00FFFF" CornerRadius="2"
                         HorizontalAlignment="Left" />
             </Border>
